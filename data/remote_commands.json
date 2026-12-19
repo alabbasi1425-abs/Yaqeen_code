@@ -1,0 +1,482 @@
+[
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1792807655.0018985,
+  "timestamp_readable": "2026-10-24 05:07:35",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1792807655.0025177,
+  "timestamp_readable": "2026-10-24 05:07:35",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1792807655.002752,
+  "timestamp_readable": "2026-10-24 05:07:35",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793816969.6839542,
+  "timestamp_readable": "2026-11-04 21:29:29",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793816969.6854856,
+  "timestamp_readable": "2026-11-04 21:29:29",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793816969.6859608,
+  "timestamp_readable": "2026-11-04 21:29:29",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793817984.888012,
+  "timestamp_readable": "2026-11-04 21:46:24",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793817984.8901625,
+  "timestamp_readable": "2026-11-04 21:46:24",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793817984.891283,
+  "timestamp_readable": "2026-11-04 21:46:24",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793879430.1245253,
+  "timestamp_readable": "2026-11-05 14:50:30",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793879430.125343,
+  "timestamp_readable": "2026-11-05 14:50:30",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793879430.1256652,
+  "timestamp_readable": "2026-11-05 14:50:30",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793879783.4415512,
+  "timestamp_readable": "2026-11-05 14:56:23",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793879783.4423418,
+  "timestamp_readable": "2026-11-05 14:56:23",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793879783.4427598,
+  "timestamp_readable": "2026-11-05 14:56:23",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793879817.2395594,
+  "timestamp_readable": "2026-11-05 14:56:57",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793879817.2403495,
+  "timestamp_readable": "2026-11-05 14:56:57",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793879817.2407963,
+  "timestamp_readable": "2026-11-05 14:56:57",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793886056.5313923,
+  "timestamp_readable": "2026-11-05 16:40:56",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793886056.5324152,
+  "timestamp_readable": "2026-11-05 16:40:56",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793886056.5330143,
+  "timestamp_readable": "2026-11-05 16:40:56",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793890057.4465034,
+  "timestamp_readable": "2026-11-05 17:47:37",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793890057.4475403,
+  "timestamp_readable": "2026-11-05 17:47:37",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793890057.448077,
+  "timestamp_readable": "2026-11-05 17:47:37",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1793891566.9850173,
+  "timestamp_readable": "2026-11-05 18:12:46",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1793891566.9859054,
+  "timestamp_readable": "2026-11-05 18:12:46",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1793891566.9863617,
+  "timestamp_readable": "2026-11-05 18:12:46",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794512669.1592898,
+  "timestamp_readable": "2026-11-12 22:44:29",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794512669.1602163,
+  "timestamp_readable": "2026-11-12 22:44:29",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794512669.1611724,
+  "timestamp_readable": "2026-11-12 22:44:29",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794513021.5897768,
+  "timestamp_readable": "2026-11-12 22:50:21",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794513021.5908809,
+  "timestamp_readable": "2026-11-12 22:50:21",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794513021.5918233,
+  "timestamp_readable": "2026-11-12 22:50:21",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794669376.740297,
+  "timestamp_readable": "2026-11-14 18:16:16",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794669376.7412934,
+  "timestamp_readable": "2026-11-14 18:16:16",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794669376.7421906,
+  "timestamp_readable": "2026-11-14 18:16:16",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794674656.4903316,
+  "timestamp_readable": "2026-11-14 19:44:16",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794674656.4914532,
+  "timestamp_readable": "2026-11-14 19:44:16",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794674656.492386,
+  "timestamp_readable": "2026-11-14 19:44:16",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794675355.9055748,
+  "timestamp_readable": "2026-11-14 19:55:55",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794675355.907607,
+  "timestamp_readable": "2026-11-14 19:55:55",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794675355.9085617,
+  "timestamp_readable": "2026-11-14 19:55:55",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794936384.1554828,
+  "timestamp_readable": "2026-11-17 20:26:24",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794936384.156536,
+  "timestamp_readable": "2026-11-17 20:26:24",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794936384.157385,
+  "timestamp_readable": "2026-11-17 20:26:24",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Jazan",
+  "ticket_id": "ticket-3",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 100,
+  "timestamp": 1794936407.7866774,
+  "timestamp_readable": "2026-11-17 20:26:47",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-1",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 500,
+  "timestamp": 1794936407.7878144,
+  "timestamp_readable": "2026-11-17 20:26:47",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ },
+ {
+  "region": "Riyadh",
+  "ticket_id": "ticket-2",
+  "tie_switch": "ADJACENT FEEDER",
+  "consumers_restored": 300,
+  "timestamp": 1794936407.7887726,
+  "timestamp_readable": "2026-11-17 20:26:47",
+  "method": "remote_command",
+  "manual_intervention_required": false
+ }
+]

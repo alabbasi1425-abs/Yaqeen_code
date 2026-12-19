@@ -1,0 +1,13 @@
+YAQEEN - start here (Windows)
+1. Unzip into a NEW folder. Do not copy over the old one.
+2. Panel:   double-click run_scada.bat   then open http://127.0.0.1:5050
+   (needs: pip install -r requirements.txt   once)
+3. MATLAB:  open the folder  simulink  and type:
+      yq_run_all            -> builds the plant if missing, runs 40 faults, scores the AI, writes simulink\ZONE_SWEEP.md
+      yq_live               -> the live link to the panel (tick "live link to Simulink" in the panel first)
+No other file from your old folder is needed. local_config.py is optional (email / API key only).
+
+
+Load management (priority curtailment on overload / under-frequency shedding):
+  python -m grid_sim.run_load_management   (results: grid_sim/LOAD_MANAGEMENT_RESULTS.md)
+  Off by default (lm_avail=0.0 in grid_sim/ai_controller.py); class table and availability are assumptions.

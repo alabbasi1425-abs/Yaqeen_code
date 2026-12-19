@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+jupyter
+flask
+requests
+reportlab
+scipy

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAQEEN</title>
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0e2a5a; --line:#1c4585; --text:#d7e6ff; --mute:#8fa8d1;
+  --blue:#3da5ff; --blue2:#1f6fd1; --dead:#4b5d7a; --amber:#ffb020; --red:#ff4d4f; --green:#38d39f; --ai:#7fb2ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 "Segoe UI",Roboto,Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 14px;background:linear-gradient(#0d2b5e,#082049);border-bottom:2px solid var(--blue2)}
+header h1{font-size:16px;margin:0 14px 0 0;letter-spacing:.12em;color:#fff}
+header h1 span{color:var(--blue)}
+select,button,input{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+button{cursor:pointer} button:hover{border-color:var(--blue);background:#12356f}
+button.primary{background:var(--blue2);border-color:var(--blue);color:#fff}
+button.danger{background:#5a1f2b;border-color:var(--red)}
+button.on{background:var(--blue2);border-color:var(--blue);color:#fff}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}
+.clock{font:600 18px "Consolas",monospace;color:#fff;background:#04101f;border:1px solid var(--line);padding:2px 10px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;padding:8px 14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.kpi .l{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font:600 20px "Consolas",monospace;color:#fff}
+.kpi .s{color:var(--mute);font-size:11px}
+.kpi.warn .v{color:var(--amber)} .kpi.bad .v{color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:8px;padding:0 14px 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.card h2{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+svg{width:100%;height:auto;background:#04101f;border-radius:4px;display:block}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.row label{color:var(--mute);min-width:70px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+canvas{width:100%;height:90px;background:#04101f;border-radius:4px;display:block}
+.cl{color:var(--mute);font-size:11px;margin:2px 0}
+table{border-collapse:collapse;width:100%;font:12px "Consolas",monospace}
+td,th{padding:2px 6px;border-bottom:1px solid #123566;text-align:right} th{color:var(--mute);text-align:right} td:first-child,th:first-child{text-align:left}
+tr.dead td{color:#5f7396}
+.log{height:210px;overflow:auto;font:12px "Consolas",monospace;background:#04101f;border-radius:4px;padding:4px 6px}
+.log div{padding:1px 0;border-bottom:1px solid #0c2349}
+.lv-ALARM{color:var(--red)} .lv-WARN{color:var(--amber)} .lv-AI{color:var(--ai)} .lv-CMD{color:var(--green)} .lv-INFO{color:var(--mute)}
+.alarm{padding:3px 6px;margin:2px 0;border-left:3px solid var(--red);background:#1b1530;font-size:12px}
+.alarm.WARN{border-color:var(--amber)}
+.ai-box{border:1px dashed var(--ai);border-radius:6px;padding:6px 8px;background:#0a1d40}
+.mut{color:var(--mute)}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}
+#modal .box{background:var(--panel);border:2px solid var(--blue);border-radius:8px;padding:16px 20px;min-width:300px;text-align:center}
+.sw{cursor:pointer}
+@keyframes blink{50%{opacity:.25}} .blink{animation:blink .8s infinite}
+@media(max-width:1000px){main{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>YAQEEN <span>Control Panel</span></h1>
+  <label class="mut">Region <select id="region"></select></label>
+  <span class="clock" id="clock">12:00:00</span>
+  <span class="seg" id="runseg"><button id="bplay" class="primary">&#9654; Run</button><button id="bpause">&#10074;&#10074; Pause</button></span>
+  <span class="seg" id="speedseg"></span>
+  <span class="mut">AI controller</span>
+  <span class="seg" id="aiseg"><button data-m="off">OFF</button><button data-m="advisory">ADVISORY</button><button data-m="auto">AUTO</button></span>
+  <button id="breset" class="danger">Reset</button>
+  <span class="mut" id="status" style="margin-left:auto"></span>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<main>
+  <div>
+    <div class="card"><h2>One-line diagram &mdash; click any breaker / switch to operate it</h2><svg id="sld" viewBox="0 0 1240 330"></svg></div>
+    <div class="card"><h2>Trends</h2>
+      <div class="grid4">
+        <div><div class="cl">Feeder head current (A)</div><canvas id="c1"></canvas></div>
+        <div><div class="cl">Distribution bus voltage (pu)</div><canvas id="c2"></canvas></div>
+        <div><div class="cl">Frequency (Hz)</div><canvas id="c3"></canvas></div>
+        <div><div class="cl">Consumers served (%)</div><canvas id="c4"></canvas></div>
+      </div></div>
+    <div class="grid2">
+      <div class="card"><h2>Measurements</h2><div style="max-height:260px;overflow:auto"><table id="meas"></table></div></div>
+      <div class="card"><h2>Event log <a href="/api/history" style="font-size:11px;font-weight:400;margin-left:10px;color:#7fb4ff">download full history (CSV, with dates)</a></h2><div class="log" id="log"></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h2>Operator</h2>
+      <div class="row"><label>Fault</label><select id="fkind"><option value="feeder">Feeder fault</option><option value="lv">LV transformer fault</option><option value="upstream">Loss of supply (upstream)</option></select></div>
+      <div class="row" id="frow"><label>Section</label><select id="fnode"></select><label style="min-width:30px">Rf &Omega;</label><input id="frf" type="number" value="2" step="0.5" min="0" style="width:60px"></div>
+      <div class="row"><label>Nature</label><select id="ftr"><option value="1">Transient (clears itself)</option><option value="0">Permanent</option></select></div>
+      <div class="row"><button class="danger" id="binj">Inject fault</button> <button id="brand">Random event</button></div>
+      <div class="row"><label>Generator</label><select id="gloss"><option value="0.05">trip 5% of load</option><option value="0.10" selected>trip 10%</option><option value="0.15">trip 15%</option><option value="0.25">trip 25%</option></select><button id="bgen" class="danger">Trip</button></div>
+      <div class="row"><button id="brep">Mark fault repaired</button><button id="bnorm">Normal configuration</button></div>
+      <div class="row"><label>Crew</label><select id="czone"><option value="">full feeder patrol</option><option value="0">zone A</option><option value="1">zone B</option><option value="2">zone C</option><option value="3">zone D</option></select><button id="bcrew">Dispatch</button></div>
+      <div class="row"><label>Load</label><span class="seg"><button id="lauto">Daily curve</button><button id="lman">Manual</button></span><input id="lsl" type="range" min="0.4" max="2.4" step="0.05" value="1" style="width:110px"><span id="lval" class="mut"></span></div>
+      <div class="row"><label>Tie feeder</label><label><input type="checkbox" id="tieav" checked> has spare capacity</label></div>
+      <div class="row"><label>Plant model</label><label><input type="checkbox" id="livechk"> live link to Simulink</label> <span id="livest" class="mut"></span></div>
+      <div class="row"><label>Indicators</label><label><input type="checkbox" id="fpichk"> fault passage indicators at sectionalizers</label></div>
+    </div>
+    <div class="card"><h2>AI controller</h2><div class="ai-box" id="aibox"><span class="mut">No active event.</span></div></div>
+    <div class="card"><h2>Active alarms</h2><div id="alarms"></div></div>
+    <div class="card"><h2>Notes</h2><div class="mut">Simulation of the circuit model (grid_sim) with the learned controller. Event signatures come from our model, action timings are assumptions: this is a study tool, not a field-ready system.</div></div>
+  </div>
+</main>
+<div id="modal"><div class="box"><div id="mtitle" style="font-size:15px;margin-bottom:10px"></div><div id="mstate" class="mut" style="margin-bottom:12px"></div>
+  <button class="primary" id="mclose">CLOSE</button> <button class="danger" id="mopen">OPEN</button> <button id="mcancel">Cancel</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let S=null, running=false, speed=10, busy=false, pendingSw=null;
+const SPEEDS=[1,10,60,300];
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json().then(j=>({ok:r.ok,j})));
+async function act(u,b){const r=await post(u,b); if(!r.ok){$('#status').textContent=r.j.error||'error'; setTimeout(()=>$('#status').textContent='',4000);} else {S=r.j; render();}}
+
+// ---------- static setup
+for(let i=1;i<=8;i++){const o=document.createElement('option');o.value=i;o.textContent='Section '+i+' (zone '+'ABCD'[Math.floor((i-1)/2)]+')';$('#fnode').appendChild(o);} $('#fnode').value=6;
+const sp=$('#speedseg'); SPEEDS.forEach(v=>{const b=document.createElement('button');b.textContent=v+'x';b.onclick=()=>{speed=v;render()};b.dataset.v=v;sp.appendChild(b)});
+$('#bplay').onclick=()=>{running=true;render()}; $('#bpause').onclick=()=>{running=false;render()};
+document.querySelectorAll('#aiseg button').forEach(b=>b.onclick=()=>act('/api/ai_mode',{mode:b.dataset.m}));
+$('#livechk').onchange=e=>act('/api/live/enable',{enabled:e.target.checked});
+$('#fpichk').onchange=e=>act('/api/fpi',{enabled:e.target.checked});
+$('#region').onchange=e=>act('/api/region',{region:e.target.value});
+$('#breset').onclick=()=>act('/api/reset');
+$('#binj').onclick=()=>act('/api/fault',{kind:$('#fkind').value,node:+$('#fnode').value,rf:+$('#frf').value,transient:$('#ftr').value==='1'});
+$('#brand').onclick=()=>{const k=Math.random();const kind=k<.78?'feeder':(k<.88?'lv':(k<.96?'upstream':'feeder'));act('/api/fault',{kind,node:1+Math.floor(Math.random()*8),rf:+(0.5+Math.random()*6).toFixed(1),transient:Math.random()<.7})};
+$('#bgen').onclick=()=>act('/api/gen_trip',{loss:+$('#gloss').value});
+$('#brep').onclick=()=>act('/api/repair'); $('#bnorm').onclick=()=>act('/api/normalize');
+$('#bcrew').onclick=()=>act('/api/crew',{zone:$('#czone').value});
+$('#lauto').onclick=()=>act('/api/load',{mode:'auto'}); $('#lman').onclick=()=>act('/api/load',{mode:'manual',scale:+$('#lsl').value});
+$('#lsl').oninput=()=>act('/api/load',{mode:'manual',scale:+$('#lsl').value});
+$('#tieav').onchange=e=>act('/api/tie',{available:e.target.checked});
+$('#mcancel').onclick=()=>$('#modal').style.display='none';
+$('#mclose').onclick=()=>{act('/api/switch',{id:pendingSw,closed:true});$('#modal').style.display='none'};
+$('#mopen').onclick=()=>{act('/api/switch',{id:pendingSw,closed:false});$('#modal').style.display='none'};
+function operate(id){pendingSw=id;$('#mtitle').textContent='Operate '+id+' ('+({CB1:'380 kV line breaker',CB2:'132 kV line breaker',CB3:'Feeder breaker',S1:'Sectionalizer A|B',S2:'Sectionalizer B|C',S3:'Sectionalizer C|D',TIE:'Tie switch to neighbouring feeder'}[id])+')';$('#mstate').textContent='Present state: '+(S.switches[id]?'CLOSED':'OPEN');$('#modal').style.display='flex'}
+
+// ---------- diagram
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
+const nodeX=k=>700+(k-0.5)*50;
+function drawSLD(){
+  const svg=$('#sld'); svg.innerHTML=''; const sw=S.switches, sup=S.supply, f=S.fault;
+  const mainOn=sw.CB1&&sw.CB2&&S.nodes[0].v_pu>0&&S.nodes[4].v_pu>0.1; const busOn=S.nodes[4].v_pu>0.1;
+  const col=on=>on?'#3da5ff':'#4b5d7a', W=on=>on?3:2;
+  const L=(x1,x2,y,on)=>svg.appendChild(el('line',{x1,y1:y,x2,y2:y,stroke:col(on),'stroke-width':W(on)}));
+  const Y=140;
+  const t=(x,y,s,c='#8fa8d1',sz=11,anchor='middle')=>svg.appendChild(el('text',{x,y,fill:c,'font-size':sz,'text-anchor':anchor,'font-family':'Consolas,monospace'},s));
+  const gOn=S.nodes[0].v_pu>0.1, txOn=S.nodes[1].v_pu>0.1, blkOn=S.nodes[2].v_pu>0.1, subOn=S.nodes[3].v_pu>0.1;
+  // generator
+  svg.appendChild(el('circle',{cx:40,cy:Y,r:20,fill:'none',stroke:col(gOn),'stroke-width':3})); t(40,Y+5,'G','#fff',14); t(40,Y+38,'Gen 380 kV'); t(40,Y+52,S.nodes[0].v_kv+' kV',col(gOn)=='#3da5ff'?'#7fc4ff':'#6c7f9f');
+  L(60,150,Y,txOn); t(105,Y-12,'380 kV line');
+  breaker('CB1',160,Y,sw.CB1,txOn);
+  L(172,230,Y,txOn&&sw.CB1); xfmr(250,Y,blkOn); t(250,Y+40,'Bulk 380/132'); t(250,Y+54,S.nodes[2].v_kv+' kV','#7fc4ff');
+  L(270,360,Y,subOn); t(315,Y-12,'132 kV line');
+  breaker('CB2',380,Y,sw.CB2,subOn);
+  L(392,450,Y,busOn); xfmr(470,Y,busOn); t(470,Y+40,'Dist. 132/13.8');
+  L(490,560,Y,busOn);
+  svg.appendChild(el('line',{x1:560,y1:Y-34,x2:560,y2:Y+34,stroke:col(busOn),'stroke-width':6})); t(560,Y-42,'13.8 kV bus'); t(560,Y+52,'V '+S.v_bus.toFixed(3)+' pu','#7fc4ff'); t(560,Y+66,(S.v_bus*13.8).toFixed(2)+' kV','#7fc4ff');
+  L(560,610,Y,busOn); breaker('CB3',626,Y,sw.CB3,busOn); t(626,Y+30,'Feeder');
+  L(640,700,Y,sup[0]==='main');
+  // zones
+  const zn=['A','B','C','D'];
+  for(let z=0;z<4;z++){
+    const x0=700+z*100,on=!!sup[z],cc=sup[z]==='tie'?'#6fd3ff':col(on);
+    svg.appendChild(el('line',{x1:x0,y1:Y,x2:x0+100,y2:Y,stroke:cc,'stroke-width':W(on)}));
+    svg.appendChild(el('rect',{x:x0+4,y:Y-62,width:92,height:18,rx:3,fill:on?'#0e2a5a':'#12192a',stroke:'#1c4585'}));
+    t(x0+50,Y-49,'Zone '+zn[z]+(sup[z]==='tie'?' (tie)':sup[z]?'':' DEAD'),on?'#d7e6ff':'#ff8a8a',11);
+    for(let k=1;k<=2;k++){const nk=2*z+k,nx=nodeX(nk),nd=S.nodes[4+nk];
+      svg.appendChild(el('circle',{cx:nx,cy:Y,r:5,fill:on?'#0b2147':'#12192a',stroke:cc,'stroke-width':2}));
+      t(nx,Y+22,'P'+nk,'#8fa8d1',10); t(nx,Y+35,nd.v_pu>0?nd.v_pu.toFixed(3):'0.000',nd.v_pu>0?'#7fc4ff':'#6c7f9f',10); t(nx,Y+48,nd.i_a>0?Math.round(nd.i_a)+' A':'-',nd.i_a>0?'#7fc4ff':'#6c7f9f',10);
+      if(on){svg.appendChild(el('line',{x1:nx,y1:Y+5,x2:nx,y2:Y-20+10,stroke:cc,'stroke-width':1,opacity:.0}))}
+    }
+  }
+  breaker('S1',800,Y,sw.S1,sup[0]==='main'||sup[1]==='main'||sup[1]==='tie',true);
+  breaker('S2',900,Y,sw.S2,sup[1]!==null||sup[2]!==null,true);
+  breaker('S3',1000,Y,sw.S3,sup[2]!==null||sup[3]!==null,true);
+  L(1100,1120,Y,sup[3]==='tie'); breaker('TIE',1135,Y,sw.TIE,sup[3]==='tie',true);
+  svg.appendChild(el('rect',{x:1156,y:Y-24,width:70,height:48,rx:4,fill:'#0b2147',stroke:S.tie_available?'#1f6fd1':'#ff8a8a','stroke-dasharray':'4 3'}));
+  t(1191,Y-6,'Neighbour',S.tie_available?'#8fa8d1':'#ff8a8a',11); t(1191,Y+10,S.tie_available?'feeder':'no capacity',S.tie_available?'#8fa8d1':'#ff8a8a',11);
+  // LV transformer under zone C
+  const lvOn=!(f&&f.kind==='lv'&&f.active)&&sup[2]!==null;
+  svg.appendChild(el('line',{x1:nodeX(5),y1:Y+5,x2:nodeX(5),y2:Y+90,stroke:col(sup[2]!==null),'stroke-width':2}));
+  svg.appendChild(el('circle',{cx:nodeX(5)-5,cy:Y+100,r:9,fill:'none',stroke:col(lvOn),'stroke-width':2})); svg.appendChild(el('circle',{cx:nodeX(5)+5,cy:Y+100,r:9,fill:'none',stroke:col(lvOn),'stroke-width':2}));
+  t(nodeX(5),Y+130,'LV transformer 13.8/0.38 kV (250 consumers)','#8fa8d1',10); t(nodeX(5),Y+143,S.nodes[S.nodes.length-1].v_pu>0?(S.nodes[S.nodes.length-1].v_kv*1000).toFixed(0)+' V':'0 V','#7fc4ff',10);
+  // fault marker
+  if(f&&f.active){let fx=0;
+    if(f.kind==='feeder')fx=nodeX(f.node); else if(f.kind==='lv')fx=nodeX(5); else fx=330;
+    const fy=f.kind==='lv'?Y+100:Y;
+    const g=el('g',{class:'blink'}); g.appendChild(el('polygon',{points:`${fx},${fy-38} ${fx-11},${fy-18} ${fx+11},${fy-18}`,fill:'#ff4d4f'})); g.appendChild(el('text',{x:fx,y:fy-24,fill:'#fff','font-size':12,'text-anchor':'middle','font-weight':700},'!'));
+    svg.appendChild(g); t(fx,fy-72,f.kind==='feeder'?('FAULT '+(f.i_fault_a|0)+' A'):(f.kind==='lv'?'LV FAULT':'SUPPLY LOST'),'#ff8a8a',11);
+  }
+  // legend
+  t(20,300,'■ energized','#3da5ff',11,'start'); t(110,300,'■ dead','#4b5d7a',11,'start'); t(180,300,'■ tie-fed','#6fd3ff',11,'start'); t(260,300,'◻ open','#ffb020',11,'start'); t(330,300,'■ closed','#3da5ff',11,'start'); t(430,300,'Zones are 2 sections each; sectionalizers S1-S3 are load-break switches (the feeder breaker clears faults).','#6c7f9f',11,'start');
+  function breaker(id,x,y,closed,live,small){
+    const g=el('g',{class:'sw'}); g.onclick=()=>operate(id);
+    const s=small?10:12;
+    g.appendChild(el('rect',{x:x-s,y:y-s,width:2*s,height:2*s,rx:2,fill:closed?(live?'#3da5ff':'#4b5d7a'):'#04101f',stroke:closed?'#9fd0ff':'#ffb020','stroke-width':2}));
+    g.appendChild(el('text',{x:x,y:y-s-5,fill:'#d7e6ff','font-size':11,'text-anchor':'middle','font-family':'Consolas,monospace','font-weight':600},id));
+    g.appendChild(el('title',{},id+' '+(closed?'CLOSED':'OPEN')+' (click to operate)'));
+    svg.appendChild(g);
+  }
+  function xfmr(x,y,on){svg.appendChild(el('circle',{cx:x-9,cy:y,r:14,fill:'none',stroke:col(on),'stroke-width':3}));svg.appendChild(el('circle',{cx:x+9,cy:y,r:14,fill:'none',stroke:col(on),'stroke-width':3}))}
+}
+
+// ---------- trends
+function chart(id,key,color,lo,hi,fmt){
+  const c=$(id),r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
+  g.fillStyle='#04101f';g.fillRect(0,0,w,h);const H=S.history;if(H.length<2)return;
+  let a=Math.min(...H.map(p=>p[key])),b=Math.max(...H.map(p=>p[key]));if(lo!==null)a=Math.min(a,lo);if(hi!==null)b=Math.max(b,hi);if(b-a<1e-9){b=a+1}
+  g.strokeStyle='#123566';g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,i*h/4);g.lineTo(w,i*h/4);g.stroke()}
+  g.strokeStyle=color;g.lineWidth=1.6;g.beginPath();H.forEach((p,i)=>{const x=i*(w-4)/(H.length-1)+2,y=h-6-(p[key]-a)/(b-a)*(h-12);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  g.fillStyle='#8fa8d1';g.font='10px Consolas';g.fillText(fmt(b),4,10);g.fillText(fmt(a),4,h-3);
+  g.fillStyle='#fff';g.fillText(fmt(H[H.length-1][key]),w-48,10);
+}
+
+// ---------- render
+function kpi(l,v,s,cls=''){return `<div class="kpi ${cls}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||'&nbsp;'}</div></div>`}
+function render(){
+  if(!S)return;
+  $('#clock').textContent=S.clock;
+  const sel=$('#region'); if(!sel.options.length){S.regions.forEach(r=>{const o=document.createElement('option');o.textContent=r;sel.appendChild(o)})} sel.value=S.region;
+  document.querySelectorAll('#aiseg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.ai_mode));
+  document.querySelectorAll('#speedseg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===speed));
+  if(S.live){$('#livechk').checked=S.live.enabled;$('#livest').textContent=!S.live.enabled?'internal Python model':(S.live.awaiting?'waiting for plant...':(S.live.synced?'plant in sync':'plant not in sync'))+(S.live.age_s!=null?' ('+S.live.age_s+' s ago)':'');}
+  $('#fpichk').checked=!!S.fpi;
+  $('#bplay').classList.toggle('on',running);$('#bpause').classList.toggle('on',!running);
+  $('#lauto').classList.toggle('on',S.load_mode==='auto');$('#lman').classList.toggle('on',S.load_mode==='manual');$('#lval').textContent='x'+S.load_scale.toFixed(2)+(S.load_factor<1?' (transfer '+Math.round((1-S.load_factor)*100)+'%)':'');
+  $('#tieav').checked=S.tie_available;
+  const fcls=Math.abs(S.freq-60)>0.5?'bad':(Math.abs(S.freq-60)>0.1?'warn':''), lc=S.loading_pct>100?'bad':(S.loading_pct>85?'warn':'');
+  $('#kpis').innerHTML=kpi('Frequency',S.freq.toFixed(3)+' Hz','nominal 60 Hz',fcls)+kpi('Feeder current',S.i_head_a.toFixed(0)+' A',S.loading_pct+'% of rated '+S.rated_a,lc)
+   +kpi('Bus voltage',S.v_bus.toFixed(3)+' pu',(S.v_bus*13.8).toFixed(2)+' kV',S.v_bus<0.9?'bad':(S.v_bus<0.95?'warn':''))+kpi('Active power',S.p_mw.toFixed(2)+' MW','load factor x'+S.load_scale.toFixed(2))
+   +kpi('Consumers served',S.served_pct.toFixed(0)+'%',S.customers_out+' of '+S.total_customers+' out',S.served_pct<100?'bad':'')
+   +kpi('SAIFI (session)',S.saifi.toFixed(3),'region 2024: '+S.baseline.saifi)+kpi('SAIDI (session)',S.saidi.toFixed(2)+' min','region 2024: '+S.baseline.saidi+' min/yr')+kpi('MAIFI (momentary)',S.maifi.toFixed(3),'&le; 5 min, not counted');
+  drawSLD();
+  chart('#c1','i_head','#3da5ff',0,null,v=>v.toFixed(0)); chart('#c2','v_bus','#7fc4ff',0.9,1.05,v=>v.toFixed(3)); chart('#c3','freq','#38d39f',59.5,60.1,v=>v.toFixed(2)); chart('#c4','served','#ffb020',0,100,v=>v.toFixed(0));
+  $('#meas').innerHTML='<tr><th>Node</th><th>kV</th><th>V pu</th><th>V kV</th><th>I A</th></tr>'+S.nodes.map(n=>`<tr class="${n.v_pu>0.05?'':'dead'}"><td>${n.name}</td><td>${n.kv}</td><td>${n.v_pu.toFixed(3)}</td><td>${n.v_kv}</td><td>${n.i_a}</td></tr>`).join('');
+  const lg=$('#log');const atBottom=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-8;
+  lg.innerHTML=S.log.map(l=>`<div class="lv-${l.level}">[${fmtT(l.t)}] ${l.level}: ${l.text}</div>`).join('');if(atBottom)lg.scrollTop=lg.scrollHeight;
+  $('#alarms').innerHTML=S.alarms.length?S.alarms.slice().reverse().map(a=>`<div class="alarm ${a.level}">[${fmtT(a.t)}] ${a.text}</div>`).join(''):'<span class="mut">None</span>';
+  // AI box
+  let h='';const f=S.fault;
+  if(f&&f.ai){h+=`<div><b>Diagnosis:</b> ${f.ai.class_name.replace(/_/g,' ')} (${(f.ai.confidence*100).toFixed(0)}%)</div><div class="mut">Measured: ${f.ai.i_head_a.toFixed(0)} A, bus ${f.ai.v_bus_pu.toFixed(2)} pu</div>`;
+    h+=`<div>Verdict: ${f.ai.transient?'likely transient':'judged permanent'}${f.active===false&&f.transient?' &mdash; the fault did clear itself':''}</div>`}
+  if(S.advice.length){h+='<div style="margin-top:6px"><b>Proposed plan (awaiting approval)</b></div>'+S.advice.map(p=>`<div class="mut">+${p.dt>=60?(p.dt/60).toFixed(0)+' min':p.dt+' s'}: ${p.text}</div>`).join('')+'<button class="primary" style="margin-top:6px" onclick="act(\'/api/approve\')">Approve plan</button>'}
+  if(S.queue.length){h+='<div style="margin-top:6px"><b>Scheduled actions</b></div>'+S.queue.map(q=>`<div class="mut">in ${q.in_s>=60?(q.in_s/60).toFixed(1)+' min':q.in_s+' s'}: ${q.text}</div>`).join('')}
+  if(S.crew)h+=`<div style="margin-top:6px"><b>Crew:</b> repair in about ${S.crew.eta_min} min</div>`;
+  if(S.freq_event)h+=`<div style="margin-top:6px"><b>Frequency event:</b> nadir ${S.freq_event.nadir} Hz, load shed ${S.freq_event.shed} pu</div>`;
+  $('#aibox').innerHTML=h||'<span class="mut">No active event. AI mode: '+S.ai_mode.toUpperCase()+'</span>';
+}
+const fmtT=t=>{const s=Math.floor(t);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+async function loop(){
+  if(busy)return; busy=true;
+  try{const r=running?await post('/api/step',{dt:speed*0.5}):await fetch('/api/state').then(r=>r.json()).then(j=>({ok:true,j}));if(r.ok){S=r.j;render()}}catch(e){$('#status').textContent='server not reachable'}
+  busy=false;
+}
+fetch('/api/state').then(r=>r.json()).then(j=>{S=j;render()});
+setInterval(loop,500);
+window.addEventListener('resize',()=>S&&render());
+</script>
+</body>
+</html>

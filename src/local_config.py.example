@@ -1,0 +1,22 @@
+# Copy this file to "local_config.py" (same folder) and fill in YOUR
+# real values there. local_config.py is for YOUR machine only:
+#
+#   - Never send local_config.py to teammates
+#   - Never upload it to GitHub or any shared drive
+#   - If you use git, add "local_config.py" to .gitignore first
+#
+# This example file (with placeholder values) is safe to share —
+# that's the whole point of splitting it from the real one.
+
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = "587"
+SMTP_USER = "your_email@gmail.com"
+SMTP_PASSWORD = "your 16-character app password, no spaces"
+
+# Recipients of the notification emails (your team).
+TEAM_EMAILS = ["member1@example.com", "member2@example.com"]
+
+# Optional — Ops Copilot (src/copilot.py) needs your own Anthropic API
+# key to summarize incidents in plain language. Leave as "" and the
+# feature reports "not_configured" gracefully, same as email above.
+ANTHROPIC_API_KEY = ""

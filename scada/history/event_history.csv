@@ -1,0 +1,19 @@
+date_time,region,sim_time_s,level,text
+2026-12-08T21:57:19,Jazan,0.0,INFO,Panel started (history is saved to scada/history/event_history.csv).
+2026-12-08T21:57:41,Jazan,0.0,CMD,OPERATOR: AI mode set to AUTO
+2026-12-08T21:57:51,Jazan,180.0,CMD,OPERATOR: AI mode set to AUTO
+2026-12-08T21:57:55,Jazan,220.0,ALARM,"FAULT on feeder section 4 (zone B), permanent (truth hidden from the AI)."
+2026-12-08T21:57:55,Jazan,220.0,ALARM,"CB3 TRIPPED by protection: feeder fault in zone B. Fault current 2254 A, bus voltage 0.87 pu, trip time 0.88 s."
+2026-12-08T21:57:55,Jazan,220.0,AI,"Diagnosis: feeder_zone_B (confidence 0.82); fault likely transient. Measured: head current 2277 A, bus 0.88 pu."
+2026-12-08T21:57:55,Jazan,220.0,WARN,"Section transfer: the tie feeder cannot take any zone (zone load 3.3 MVA would pull the end voltage of the tie feeder to 0.948 pu, outside the 0.95-1.05 pu band (spare capacity 9.0 MVA)). TIE stays open."
+2026-12-08T21:57:55,Jazan,220.0,INFO,Crew dispatched; estimated repair 34 min (zone patrol).
+2026-12-08T21:57:55,Jazan,222.0,AI,Auto-reclose CB3 (AI judged the fault transient)
+2026-12-08T21:57:55,Jazan,222.0,CMD,AI: CB3 CLOSED
+2026-12-08T21:57:55,Jazan,222.0,ALARM,"CB3 TRIPPED by protection: feeder fault in zone B. Fault current 2254 A, bus voltage 0.87 pu, trip time 0.88 s."
+2026-12-08T21:57:55,Jazan,222.0,WARN,Reclose failed: the fault is permanent. Lockout.
+2026-12-08T21:58:12,Jazan,400.0,AI,Isolate zone B: open S1
+2026-12-08T21:58:12,Jazan,400.0,CMD,AI: S1 OPENED
+2026-12-08T21:58:12,Jazan,400.0,AI,Isolate zone B: open S2
+2026-12-08T21:58:12,Jazan,400.0,CMD,AI: S2 OPENED
+2026-12-08T21:58:13,Jazan,405.0,AI,Restore upstream zones: close CB3
+2026-12-08T21:58:13,Jazan,405.0,CMD,AI: CB3 CLOSED
