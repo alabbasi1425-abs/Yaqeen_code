@@ -1,0 +1,9 @@
+name,cb1,cb2,cb3,s1,s2,s3,tie,upstream_loss,load_scale,fault_node,rf_ohm
+healthy,1,1,1,1,1,1,0,0,1.0,0,1
+load_120,1,1,1,1,1,1,0,0,1.2,0,1
+fault_s2_rf1,1,1,1,1,1,1,0,0,1.0,2,1
+fault_s5_rf1,1,1,1,1,1,1,0,0,1.0,5,1
+fault_s5_rf10,1,1,1,1,1,1,0,0,1.0,5,10
+fault_s8_rf5,1,1,1,1,1,1,0,0,1.0,8,5
+upstream_loss,1,1,1,1,1,1,0,1,1.0,0,1
+cb3_open,1,1,0,1,1,1,0,0,1.0,0,1

@@ -1,0 +1,38 @@
+
+=== National 2024: SAIFI 1.58 -> 0.0043 faults per feeder-day ===
+sensors | method     | AUC  | recall @3 | @12 | @52 false alerts per feeder-year (mean+-sd)
+      9 | oracle     | 0.637 | 0.04+-0.01 | 0.12+-0.00 | 0.33+-0.00
+      9 | native_nan | 0.637 | 0.04+-0.01 | 0.12+-0.00 | 0.33+-0.00
+      9 | propagate  | 0.637 | 0.04+-0.01 | 0.12+-0.00 | 0.33+-0.00
+        (test positives per run ~ 659)
+      5 | oracle     | 0.637 | 0.04+-0.01 | 0.12+-0.00 | 0.33+-0.00
+      5 | native_nan | 0.629 | 0.03+-0.01 | 0.11+-0.01 | 0.31+-0.01
+      5 | propagate  | 0.631 | 0.03+-0.01 | 0.11+-0.01 | 0.32+-0.01
+        (test positives per run ~ 659)
+      3 | oracle     | 0.637 | 0.04+-0.01 | 0.12+-0.00 | 0.33+-0.00
+      3 | native_nan | 0.628 | 0.03+-0.01 | 0.09+-0.01 | 0.30+-0.01
+      3 | propagate  | 0.632 | 0.03+-0.01 | 0.10+-0.00 | 0.31+-0.00
+        (test positives per run ~ 659)
+      1 | oracle     | 0.637 | 0.04+-0.01 | 0.12+-0.00 | 0.33+-0.00
+      1 | native_nan | 0.619 | 0.02+-0.01 | 0.08+-0.01 | 0.28+-0.01
+      1 | propagate  | 0.619 | 0.02+-0.01 | 0.08+-0.01 | 0.28+-0.01
+        (test positives per run ~ 659)
+
+=== Jazan 2024: SAIFI 4.41 -> 0.0121 faults per feeder-day ===
+sensors | method     | AUC  | recall @3 | @12 | @52 false alerts per feeder-year (mean+-sd)
+      9 | oracle     | 0.640 | 0.04+-0.00 | 0.12+-0.00 | 0.33+-0.00
+      9 | native_nan | 0.640 | 0.04+-0.00 | 0.12+-0.00 | 0.33+-0.00
+      9 | propagate  | 0.640 | 0.04+-0.00 | 0.12+-0.00 | 0.33+-0.00
+        (test positives per run ~ 1844)
+      5 | oracle     | 0.640 | 0.04+-0.00 | 0.12+-0.00 | 0.33+-0.00
+      5 | native_nan | 0.633 | 0.04+-0.00 | 0.12+-0.00 | 0.32+-0.01
+      5 | propagate  | 0.635 | 0.04+-0.00 | 0.12+-0.00 | 0.32+-0.01
+        (test positives per run ~ 1844)
+      3 | oracle     | 0.640 | 0.04+-0.00 | 0.12+-0.00 | 0.33+-0.00
+      3 | native_nan | 0.630 | 0.03+-0.00 | 0.11+-0.00 | 0.32+-0.00
+      3 | propagate  | 0.633 | 0.03+-0.01 | 0.11+-0.00 | 0.32+-0.01
+        (test positives per run ~ 1844)
+      1 | oracle     | 0.640 | 0.04+-0.00 | 0.12+-0.00 | 0.33+-0.00
+      1 | native_nan | 0.623 | 0.03+-0.00 | 0.10+-0.00 | 0.30+-0.01
+      1 | propagate  | 0.623 | 0.03+-0.00 | 0.10+-0.00 | 0.30+-0.01
+        (test positives per run ~ 1844)

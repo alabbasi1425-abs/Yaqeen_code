@@ -1,0 +1,653 @@
+{
+ "Riyadh-1792807668844": {
+  "id": "Riyadh-1792807668844",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1792807668.8448563,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1792807668.8448563,
+    "timestamp_readable": "2026-10-24 05:07:48"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1792807668.8453622,
+   "timestamp_readable": "2026-10-24 05:07:48"
+  }
+ },
+ "Riyadh-1793816984694": {
+  "id": "Riyadh-1793816984694",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793816984.694254,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793816984.694254,
+    "timestamp_readable": "2026-11-04 21:29:44"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793816984.6948197,
+   "timestamp_readable": "2026-11-04 21:29:44"
+  }
+ },
+ "Riyadh-1793816984695": {
+  "id": "Riyadh-1793816984695",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793816984.6953278,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793816984.6953278,
+    "timestamp_readable": "2026-11-04 21:29:44"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793816984.6956778,
+   "timestamp_readable": "2026-11-04 21:29:44"
+  }
+ },
+ "Riyadh-1793817999591": {
+  "id": "Riyadh-1793817999591",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793817999.5910327,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793817999.5910327,
+    "timestamp_readable": "2026-11-04 21:46:39"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793817999.5918062,
+   "timestamp_readable": "2026-11-04 21:46:39"
+  }
+ },
+ "Riyadh-1793817999592": {
+  "id": "Riyadh-1793817999592",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793817999.592971,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793817999.592971,
+    "timestamp_readable": "2026-11-04 21:46:39"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793817999.5936792,
+   "timestamp_readable": "2026-11-04 21:46:39"
+  }
+ },
+ "Riyadh-1793879441187": {
+  "id": "Riyadh-1793879441187",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793879441.1872447,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793879441.1872447,
+    "timestamp_readable": "2026-11-05 14:50:41"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793879441.1876836,
+   "timestamp_readable": "2026-11-05 14:50:41"
+  }
+ },
+ "Riyadh-1793879441188": {
+  "id": "Riyadh-1793879441188",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793879441.1880136,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793879441.1880136,
+    "timestamp_readable": "2026-11-05 14:50:41"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793879441.188301,
+   "timestamp_readable": "2026-11-05 14:50:41"
+  }
+ },
+ "Riyadh-1793879796767": {
+  "id": "Riyadh-1793879796767",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793879796.767302,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793879796.767302,
+    "timestamp_readable": "2026-11-05 14:56:36"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793879796.769042,
+   "timestamp_readable": "2026-11-05 14:56:36"
+  }
+ },
+ "Riyadh-1793879796771": {
+  "id": "Riyadh-1793879796771",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793879796.7715683,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793879796.7715683,
+    "timestamp_readable": "2026-11-05 14:56:36"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793879796.7722204,
+   "timestamp_readable": "2026-11-05 14:56:36"
+  }
+ },
+ "Riyadh-1793879830492": {
+  "id": "Riyadh-1793879830492",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793879830.4920018,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793879830.4920018,
+    "timestamp_readable": "2026-11-05 14:57:10"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793879830.492902,
+   "timestamp_readable": "2026-11-05 14:57:10"
+  }
+ },
+ "Riyadh-1793879830493": {
+  "id": "Riyadh-1793879830493",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793879830.4937522,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793879830.4937522,
+    "timestamp_readable": "2026-11-05 14:57:10"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793879830.4944868,
+   "timestamp_readable": "2026-11-05 14:57:10"
+  }
+ },
+ "Riyadh-1793886069506": {
+  "id": "Riyadh-1793886069506",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793886069.5068731,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793886069.5068731,
+    "timestamp_readable": "2026-11-05 16:41:09"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793886069.5074708,
+   "timestamp_readable": "2026-11-05 16:41:09"
+  }
+ },
+ "Riyadh-1793886069507": {
+  "id": "Riyadh-1793886069507",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793886069.507934,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793886069.507934,
+    "timestamp_readable": "2026-11-05 16:41:09"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793886069.508362,
+   "timestamp_readable": "2026-11-05 16:41:09"
+  }
+ },
+ "Riyadh-1793890071143": {
+  "id": "Riyadh-1793890071143",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793890071.1435847,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793890071.1435847,
+    "timestamp_readable": "2026-11-05 17:47:51"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793890071.1442583,
+   "timestamp_readable": "2026-11-05 17:47:51"
+  }
+ },
+ "Riyadh-1793890071144": {
+  "id": "Riyadh-1793890071144",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793890071.1447394,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793890071.1447394,
+    "timestamp_readable": "2026-11-05 17:47:51"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793890071.1451504,
+   "timestamp_readable": "2026-11-05 17:47:51"
+  }
+ },
+ "Riyadh-1793891580533": {
+  "id": "Riyadh-1793891580533",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793891580.5334566,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793891580.5334566,
+    "timestamp_readable": "2026-11-05 18:13:00"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1793891580.5341797,
+   "timestamp_readable": "2026-11-05 18:13:00"
+  }
+ },
+ "Riyadh-1793891580534": {
+  "id": "Riyadh-1793891580534",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1793891580.534797,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1793891580.534797,
+    "timestamp_readable": "2026-11-05 18:13:00"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1793891580.535283,
+   "timestamp_readable": "2026-11-05 18:13:00"
+  }
+ },
+ "Riyadh-1794512669154": {
+  "id": "Riyadh-1794512669154",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794512669.1549792,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794512669.1549792,
+    "timestamp_readable": "2026-11-12 22:44:29"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794512669.155459,
+   "timestamp_readable": "2026-11-12 22:44:29"
+  }
+ },
+ "Riyadh-1794512669156": {
+  "id": "Riyadh-1794512669156",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794512669.1566398,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794512669.1566398,
+    "timestamp_readable": "2026-11-12 22:44:29"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794512669.1572027,
+   "timestamp_readable": "2026-11-12 22:44:29"
+  }
+ },
+ "Riyadh-1794513021585": {
+  "id": "Riyadh-1794513021585",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794513021.585528,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794513021.585528,
+    "timestamp_readable": "2026-11-12 22:50:21"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794513021.5863957,
+   "timestamp_readable": "2026-11-12 22:50:21"
+  }
+ },
+ "Riyadh-1794513021587": {
+  "id": "Riyadh-1794513021587",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794513021.5874996,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794513021.5874996,
+    "timestamp_readable": "2026-11-12 22:50:21"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794513021.5880055,
+   "timestamp_readable": "2026-11-12 22:50:21"
+  }
+ },
+ "Riyadh-1794669376735": {
+  "id": "Riyadh-1794669376735",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794669376.7358208,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794669376.7358208,
+    "timestamp_readable": "2026-11-14 18:16:16"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794669376.736421,
+   "timestamp_readable": "2026-11-14 18:16:16"
+  }
+ },
+ "Riyadh-1794669376737": {
+  "id": "Riyadh-1794669376737",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794669376.7374623,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794669376.7374623,
+    "timestamp_readable": "2026-11-14 18:16:16"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794669376.7382953,
+   "timestamp_readable": "2026-11-14 18:16:16"
+  }
+ },
+ "Riyadh-1794674656485": {
+  "id": "Riyadh-1794674656485",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794674656.4858818,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794674656.4858818,
+    "timestamp_readable": "2026-11-14 19:44:16"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794674656.486557,
+   "timestamp_readable": "2026-11-14 19:44:16"
+  }
+ },
+ "Riyadh-1794674656487": {
+  "id": "Riyadh-1794674656487",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794674656.4877532,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794674656.4877532,
+    "timestamp_readable": "2026-11-14 19:44:16"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794674656.4883988,
+   "timestamp_readable": "2026-11-14 19:44:16"
+  }
+ },
+ "Riyadh-1794675355900": {
+  "id": "Riyadh-1794675355900",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794675355.9002526,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794675355.9002526,
+    "timestamp_readable": "2026-11-14 19:55:55"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794675355.901527,
+   "timestamp_readable": "2026-11-14 19:55:55"
+  }
+ },
+ "Riyadh-1794675355902": {
+  "id": "Riyadh-1794675355902",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794675355.9029236,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794675355.9029236,
+    "timestamp_readable": "2026-11-14 19:55:55"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794675355.9035287,
+   "timestamp_readable": "2026-11-14 19:55:55"
+  }
+ },
+ "Riyadh-1794936384151": {
+  "id": "Riyadh-1794936384151",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794936384.15134,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794936384.15134,
+    "timestamp_readable": "2026-11-17 20:26:24"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794936384.1519973,
+   "timestamp_readable": "2026-11-17 20:26:24"
+  }
+ },
+ "Riyadh-1794936384153": {
+  "id": "Riyadh-1794936384153",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794936384.1531017,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794936384.1531017,
+    "timestamp_readable": "2026-11-17 20:26:24"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794936384.1536913,
+   "timestamp_readable": "2026-11-17 20:26:24"
+  }
+ },
+ "Riyadh-1794936407781": {
+  "id": "Riyadh-1794936407781",
+  "region": "Riyadh",
+  "dispatch_type": "fire_team",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794936407.7817771,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794936407.7817771,
+    "timestamp_readable": "2026-11-17 20:26:47"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": true,
+   "timestamp": 1794936407.7828212,
+   "timestamp_readable": "2026-11-17 20:26:47"
+  }
+ },
+ "Riyadh-1794936407784": {
+  "id": "Riyadh-1794936407784",
+  "region": "Riyadh",
+  "dispatch_type": "maintenance_crew",
+  "risk_tier": "high",
+  "current_stage": "request_received",
+  "created_at": 1794936407.7841873,
+  "history": [
+   {
+    "stage": "request_received",
+    "timestamp": 1794936407.7841873,
+    "timestamp_readable": "2026-11-17 20:26:47"
+   }
+  ],
+  "context": {},
+  "human_verification": {
+   "confirmed": false,
+   "timestamp": 1794936407.7848535,
+   "timestamp_readable": "2026-11-17 20:26:47"
+  }
+ }
+}
